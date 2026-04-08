@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FoodHub</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f5f5f5;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: black;
+    color: white;
+}
+
+header h2 { color: orange; }
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+}
+
+.hero {
+    background: linear-gradient(to right, #ff512f, #dd2476);
+    color: white;
+    text-align: center;
+    padding: 70px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    width: 230px;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+button {
+    background: orange;
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover { background: red; }
+
+/* Footer */
+footer {
+    background: black;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>🍔 FoodHub</h2>
+    <nav>
+        <a href="index.html">Menu</a>
+        <a href="order.html">Order</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>Order Your Favorite Food 🍕</h1>
+    <p>Fast Delivery • Best Quality</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+<h3>Burger</h3>
+<p>₹150</p>
+<a href="order.html?item=Burger&price=150"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2017/12/09/08/18/pizza-3007395_1280.jpg">
+<h3>Pizza</h3>
+<p>₹250</p>
+<a href="order.html?item=Pizza&price=250"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b">
+<h3>Fried Rice</h3>
+<p>₹120</p>
+<a href="order.html?item=FriedRice&price=120"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5">
+<h3>Fries</h3>
+<p>₹100</p>
+<a href="order.html?item=Fries&price=100"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553909489-cd47e0907980">
+<h3>Sandwich</h3>
+<p>₹130</p>
+<a href="order.html?item=Sandwich&price=130"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2016/03/05/19/02/spaghetti-1238247_1280.jpg">
+<h3>Pasta</h3>
+<p>₹180</p>
+<a href="order.html?item=Pasta&price=180"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585032226651-759b368d7246">
+<h3>Noodles</h3>
+<p>₹140</p>
+<a href="order.html?item=Noodles&price=140"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://cdn.pixabay.com/photo/2018/06/18/16/05/kebab-3482749_1280.jpg">
+<h3>Shawarma</h3>
+<p>₹160</p>
+<a href="order.html?item=Shawarma&price=160"><button>Order</button></a>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553530666-ba11a7da3888">
+<h3>Fresh Juice</h3>
+<p>₹80</p>
+<a href="order.html?item=Juice&price=80"><button>Order</button></a>
+</div>
+
+</div>
+
+<footer>
+    <h3>About Us</h3>
+    <p>FoodHub delivers fresh and tasty food at your doorstep.</p>
+
+    <h3>Contact Us</h3>
+    <p>Email: foodhub@gmail.com | Phone: 9876543210</p>
+</footer>
+
+</body>
+</html>

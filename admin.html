@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: #eef2f3;
+    margin: 0;
+}
+
+/* Header */
+.header {
+    background: black;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Dashboard cards */
+.dashboard {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    width: 180px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card1 { background: #ff6a00; }
+.card2 { background: #00c6ff; }
+.card3 { background: #28a745; }
+
+/* Section */
+.section {
+    margin: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+th {
+    background: black;
+    color: white;
+}
+
+/* Inputs */
+input {
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px;
+    background: orange;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: red;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🍔 FoodHub Admin Panel</h1>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard">
+    <div class="card card1">
+        <h2>9</h2>
+        <p>Total Items</p>
+    </div>
+
+    <div class="card card2">
+        <h2>8</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="card card3">
+        <h2>₹4300</h2>
+        <p>Total Revenue</p>
+    </div>
+</div>
+
+<!-- Search -->
+<div class="section">
+    <h2>🔍 Search Food Item</h2>
+    <input type="text" id="searchInput" placeholder="Enter item name" onkeyup="searchItem()">
+    <button onclick="searchItem()">Search</button>
+</div>
+
+<!-- Table -->
+<div class="section">
+    <h2>📋 Food List</h2>
+
+    <table id="foodTable">
+        <tr>
+            <th>Food</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+
+        <tr><td>Burger</td><td>₹150</td><td>Available</td></tr>
+        <tr><td>Pizza</td><td>₹250</td><td>Available</td></tr>
+        <tr><td>Fried Rice</td><td>₹120</td><td>Available</td></tr>
+        <tr><td>Pasta</td><td>₹180</td><td>Available</td></tr>
+        <tr><td>Noodles</td><td>₹140</td><td>Available</td></tr>
+        <tr><td>Shawarma</td><td>₹160</td><td>Available</td></tr>
+        <tr><td>Sandwich</td><td>₹130</td><td>Available</td></tr>
+        <tr><td>Juice</td><td>₹80</td><td>Available</td></tr>
+    </table>
+</div>
+
+<!-- Add Item -->
+<div class="section">
+    <h2>➕ Add New Item</h2>
+
+    <input type="text" id="foodName" placeholder="Food Name">
+    <input type="number" id="foodPrice" placeholder="Price">
+    <button onclick="addItem()">Add Item</button>
+</div>
+
+<script>
+function searchItem() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("#foodTable tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let food = rows[i].cells[0].innerText.toLowerCase();
+
+        if (food.includes(input)) {
+            rows[i].style.display = "";
+        } else {
+            rows[i].style.display = "none";
+        }
+    }
+}
+
+function addItem() {
+    let name = document.getElementById("foodName").value;
+    let price = document.getElementById("foodPrice").value;
+
+    if(name === "" || price === "") {
+        alert("Please enter details");
+        return;
+    }
+
+    let table = document.getElementById("foodTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = name;
+    row.insertCell(1).innerText = "₹" + price;
+    row.insertCell(2).innerText = "Available";
+
+    document.getElementById("foodName").value = "";
+    document.getElementById("foodPrice").value = "";
+}
+</script>
+
+</body>
+</html>

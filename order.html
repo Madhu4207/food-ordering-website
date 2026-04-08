@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+.box {
+    background: white;
+    padding: 30px;
+    width: 320px;
+    border-radius: 15px;
+}
+
+.summary {
+    background: black;
+    color: white;
+    padding: 30px;
+    margin-left: 20px;
+    border-radius: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    background: orange;
+    padding: 10px;
+    border: none;
+    color: white;
+    width: 100%;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="box">
+<h2>🍽️ Place Order</h2>
+
+<input type="text" placeholder="Your Name">
+<input type="text" id="item" readonly>
+<input type="number" id="price" readonly>
+<input type="number" id="qty" placeholder="Quantity" oninput="calc()">
+
+<button onclick="confirm()">Confirm Order</button>
+<p id="msg"></p>
+</div>
+
+<div class="summary">
+<h3>🧾 Summary</h3>
+<p id="sitem"></p>
+<p id="sprice"></p>
+<p id="sqty"></p>
+<h2 id="total">Total: ₹0</h2>
+</div>
+
+</div>
+
+<script>
+let params = new URLSearchParams(window.location.search);
+let item = params.get("item");
+let price = params.get("price");
+
+document.getElementById("item").value = item;
+document.getElementById("price").value = price;
+
+function calc(){
+    let qty = document.getElementById("qty").value;
+    let total = price * qty;
+
+    document.getElementById("sitem").innerText = "Item: " + item;
+    document.getElementById("sprice").innerText = "Price: ₹" + price;
+    document.getElementById("sqty").innerText = "Qty: " + qty;
+    document.getElementById("total").innerText = "Total: ₹" + total;
+}
+
+function confirm(){
+    document.getElementById("msg").innerText = "🎉 Order Confirmed Successfully!";
+}
+</script>
+
+</body>
+</html>
